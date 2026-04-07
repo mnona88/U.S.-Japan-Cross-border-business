@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S.-Japan Operations Support</title>
+  <meta
+    name="description"
+    content="Operational support for Japanese companies and U.S. businesses with Japan ties. Fix delays, ownership gaps, vendor confusion, and cross-border execution drag."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --surface: #ffffff;
+      --text: #181818;
+      --muted: #5a5a5a;
+      --line: rgba(24, 24, 24, 0.12);
+      --accent: #1f2937;
+      --accent-hover: #111827;
+      --max: 1160px;
+      --radius: 22px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 245, 241, 0.78);
+      border-bottom: 1px solid rgba(24, 24, 24, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 41, 55, 0.06);
+      color: #273244;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.3rem, 4vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      max-width: 12ch;
+    }
+
+    .hero-sub {
+      font-size: 1.16rem;
+      color: #2d2d2d;
+      max-width: 56ch;
+      margin: 0 0 18px;
+    }
+
+    .hero-support {
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .button-secondary:hover {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .statements {
+      display: grid;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .statement {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .statement:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .statement strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .statement span {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    section {
+      padding: 18px 0 22px;
+    }
+
+    .section-card {
+      padding: 42px;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      padding-top: 4px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .body-copy {
+      max-width: 72ch;
+      color: #2a2a2a;
+      font-size: 1.02rem;
+    }
+
+    .body-copy p {
+      margin: 0 0 16px;
+    }
+
+    .body-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 26px;
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .list-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: #262626;
+    }
+
+    .list-item::before {
+      content: "—";
+      color: #697386;
+      font-weight: 700;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 28px;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .contact-box p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .email-link {
+      font-weight: 700;
+      border-bottom: 1px solid rgba(24, 24, 24, 0.3);
+    }
+
+    .footer {
+      padding: 28px 0 60px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-header,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .section-card {
+        padding: 30px;
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .list-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .section-card {
+        padding: 24px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        max-width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button,
+      .button-secondary,
+      .nav-cta {
+        width: 100%;
+      }
+
+      .contact-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="#" class="brand">U.S.-Japan Operations Support</a>
+        <div class="nav-links">
+          <a href="#problem">What’s going wrong</a>
+          <a href="#services">What I do</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="nav-cta" href="https://calendly.com/m-nonaka-akanon-intl/30min" target="_blank" rel="noopener noreferrer">
+          Book a Call
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Southern California · English / Japanese</span>
+            <h1>Your U.S.-Japan business is probably losing money in places nobody has clearly taken ownership of.</h1>
+            <p class="hero-sub">
+              I help Japanese companies and U.S. businesses with Japan ties fix the operational drag that delays launches, confuses vendors, and keeps founders stuck in the middle of everything.
+            </p>
+            <p class="hero-support">
+              The problem is usually not effort. It is weak follow-up, unclear ownership, and cross-border execution that nobody is driving tightly enough.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="https://calendly.com/your-link" target="_blank" rel="noopener noreferrer">
+                Book a 15-Minute Call
+              </a>
+              <a class="button-secondary" href="#contact">Contact</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Why this matters">
+            <div>
+              <h2>What this usually looks like</h2>
+              <div class="statements">
+                <div class="statement">
+                  <strong>The work is happening.</strong>
+                  <span>But nobody clearly owns the next step.</span>
+                </div>
+                <div class="statement">
+                  <strong>The communication is active.</strong>
+                  <span>But decisions are still not landing cleanly.</span>
+                </div>
+                <div class="statement">
+                  <strong>The founder keeps stepping in.</strong>
+                  <span>And quietly becomes the workflow for the business.</span>
+                </div>
+                <div class="statement">
+                  <strong>The cost is not obvious at first.</strong>
+                  <span>Then launches slow down, vendors drift, and momentum gets expensive.</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-label">What’s actually going wrong</div>
+            <div class="body-copy">
+              <h3>Most cross-border businesses do not break all at once. They slow down quietly.</h3>
+            </div>
+          </div>
+
+          <div class="body-copy">
+            <p>A supplier is waiting, but nobody follows up properly.</p>
+            <p>A contractor is working, but the details are not being managed closely enough.</p>
+            <p>The U.S. side assumes something is moving.</p>
+            <p>The Japan side assumes there is still discussion.</p>
+            <p>The founder steps in “just for now” and becomes the unofficial workflow for the business.</p>
+            <p>That is how good companies lose time, margin, and momentum without calling it a serious problem.</p>
+            <p>By the time it becomes obvious, the business has already paid for it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-label">What I do</div>
+            <div class="body-copy">
+              <h3>I work on the part of the business that usually gets ignored until it becomes expensive.</h3>
+            </div>
+          </div>
+
+          <div class="body-copy">
+            <p>I help with vendor and partner coordination, bilingual follow-up, Shopify and e-commerce operations, post-meeting execution, timeline control, and day-to-day operational support on the U.S. side.</p>
+            <p>I am not the person you hire for another strategy deck.</p>
+            <p>I am the person you bring in when things need to move properly.</p>
+          </div>
+
+          <div class="list-grid" aria-label="Services">
+            <div class="list-item">Vendor and partner coordination</div>
+            <div class="list-item">Bilingual follow-up and execution</div>
+            <div class="list-item">Shopify and e-commerce operations</div>
+            <div class="list-item">Post-meeting and post-trade-show follow-through</div>
+            <div class="list-item">Timeline control and task ownership</div>
+            <div class="list-item">Operational support on the U.S. side</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-label">Contact</div>
+            <div class="body-copy">
+              <h3>If your company is losing speed because too much still depends on manual follow-up, unclear ownership, or cross-border misalignment, we should talk.</h3>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div>
+              <p>Book a short call or email me directly.</p>
+              <p>
+                Email:
+                <a class="email-link" href="mailto: m.nonaka@akanon-intl.com"> m.nonaka@akanon-intl.com</a>
+              </p>
+            </div>
+            <a class="button" href="https://calendly.com/your-link" target="_blank" rel="noopener noreferrer">
+              Book a 15-Minute Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      U.S.-Japan Operations Support
+    </div>
+  </footer>
+</body>
+</html>
